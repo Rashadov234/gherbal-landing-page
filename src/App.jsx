@@ -16,8 +16,8 @@ export default function App() {
         <Hero />
         <KeyFigures />
         <MostRequested />
-        <SectionDirectory />
         <Platforms />
+        <SectionDirectory />
         <AboutAndNewsletter />
       </main>
       <Footer />

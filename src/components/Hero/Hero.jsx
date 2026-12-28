@@ -5,8 +5,8 @@ import './Hero.css';
 /** Buttons under the banner that scroll down to a section (target = the section's id). */
 const JUMP_LINKS = [
   { label: 'Most Requested', target: 'most-requested', icon: 'star' },
-  { label: 'Every Section', target: 'sections', icon: 'grid' },
   { label: 'Platforms', target: 'platforms', icon: 'layers' },
+  { label: 'Every Section', target: 'sections', icon: 'grid' },
 ];
 
 /** Banner: headline and search on one side, collage picture on the other. */
