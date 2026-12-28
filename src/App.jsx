@@ -4,8 +4,6 @@ import KeyFigures from './components/KeyFigures/KeyFigures.jsx';
 import MostRequested from './components/MostRequested/MostRequested.jsx';
 import SectionDirectory from './components/SectionDirectory/SectionDirectory.jsx';
 import Platforms from './components/Platforms/Platforms.jsx';
-import AboutAndNewsletter from './components/AboutAndNewsletter/AboutAndNewsletter.jsx';
-import Footer from './components/Footer/Footer.jsx';
 
 /** The landing page. Components appear here in the same order as on screen. */
 export default function App() {
@@ -18,9 +16,7 @@ export default function App() {
         <MostRequested />
         <Platforms />
         <SectionDirectory />
-        <AboutAndNewsletter />
       </main>
-      <Footer />
     </>
   );
 }
