@@ -2,7 +2,6 @@ import Header from './components/Header/Header.jsx';
 import Hero from './components/Hero/Hero.jsx';
 import KeyFigures from './components/KeyFigures/KeyFigures.jsx';
 import MostRequested from './components/MostRequested/MostRequested.jsx';
-import ExploreData from './components/ExploreData/ExploreData.jsx';
 import SectionDirectory from './components/SectionDirectory/SectionDirectory.jsx';
 import Platforms from './components/Platforms/Platforms.jsx';
 import AboutAndNewsletter from './components/AboutAndNewsletter/AboutAndNewsletter.jsx';
@@ -17,7 +16,6 @@ export default function App() {
         <Hero />
         <KeyFigures />
         <MostRequested />
-        <ExploreData />
         <SectionDirectory />
         <Platforms />
         <AboutAndNewsletter />

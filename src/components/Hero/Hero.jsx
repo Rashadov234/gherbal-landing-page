@@ -4,10 +4,9 @@ import './Hero.css';
 
 /** Buttons under the banner that scroll down to a section (target = the section's id). */
 const JUMP_LINKS = [
-  { label: 'Most Requested', target: 'most-requested' },
-  { label: 'Explore', target: 'explore' },
-  { label: 'Every Section', target: 'sections' },
-  { label: 'Platforms', target: 'platforms' },
+  { label: 'Most Requested', target: 'most-requested', icon: 'star' },
+  { label: 'Every Section', target: 'sections', icon: 'grid' },
+  { label: 'Platforms', target: 'platforms', icon: 'layers' },
 ];
 
 /** Banner: headline and search on one side, collage picture on the other. */
@@ -38,8 +37,10 @@ export default function Hero() {
       <nav className="container hero__jumps" aria-label="Jump to a section">
         {JUMP_LINKS.map((link) => (
           <a key={link.target} className="hero__jump" href={`#${link.target}`}>
-            <span>{link.label}</span>
-            <Icon name="arrowDown" size={20} className="hero__jump-icon" />
+            <span className="hero__jump-title">{link.label}</span>
+            <span className="hero__jump-circle">
+              <Icon name={link.icon} size={22} />
+            </span>
           </a>
         ))}
       </nav>
