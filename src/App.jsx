@@ -14,8 +14,8 @@ export default function App() {
         <Hero />
         <KeyFigures />
         <MostRequested />
-        <Platforms />
         <SectionDirectory />
+        <Platforms />
       </main>
     </>
   );

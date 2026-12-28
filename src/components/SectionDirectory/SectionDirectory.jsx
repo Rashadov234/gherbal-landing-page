@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { sections } from '../../data/sections/index.js';
 import { filterSections } from '../../utils/search.js';
+import Icon from '../shared/Icon.jsx';
 import SectionTitle from '../shared/SectionTitle.jsx';
 import SectionRow from './SectionRow.jsx';
 import { t } from '../../i18n.js';
@@ -18,17 +19,34 @@ function toggleItem(list, item) {
  * A section opens to show its pages, and a page opens to show its subpages.
  */
 export default function SectionDirectory() {
+  const [listOpen, setListOpen] = useState(false); // the arrow beside the title
   const [filterText, setFilterText] = useState('');
   const [openSections, setOpenSections] = useState([]); // names of the open sections
   const [openPages, setOpenPages] = useState([]); // URLs of the open pages
 
   const visibleSections = filterSections(sections, filterText);
 
+  // Arriving through a #sections link (such as "Every Section" under the banner) opens the list.
+  useEffect(() => {
+    function openIfTargeted() {
+      if (window.location.hash === '#sections') setListOpen(true);
+    }
+    // Opened straight from an address ending in #sections: the browser tried to jump there before
+    // the page was drawn, so scroll there now that it exists.
+    if (window.location.hash === '#sections') {
+      setListOpen(true);
+      requestAnimationFrame(() => document.getElementById('sections')?.scrollIntoView());
+    }
+    window.addEventListener('hashchange', openIfTargeted);
+    return () => window.removeEventListener('hashchange', openIfTargeted);
+  }, []);
+
   // Typing opens every section with a match, and every page with a matching subpage.
   // Clearing the field closes everything again.
   function handleFilterChange(event) {
     const newText = event.target.value;
     setFilterText(newText);
+    setListOpen(true);
 
     if (newText.trim() === '') {
       setOpenSections([]);
@@ -45,7 +63,20 @@ export default function SectionDirectory() {
   return (
     <section id="sections" className="container directory">
       <div className="directory__header">
-        <SectionTitle>{t('Every section', 'كل الأقسام')}</SectionTitle>
+        <SectionTitle>
+          <button
+            type="button"
+            className={listOpen ? 'directory__toggle directory__toggle--open' : 'directory__toggle'}
+            aria-expanded={listOpen}
+            aria-controls="directory-list"
+            onClick={() => setListOpen(!listOpen)}
+          >
+            {t('Every section', 'كل الأقسام')}
+            <span className="directory__toggle-arrow">
+              <Icon name="arrowDown" size={24} strokeWidth={2.4} />
+            </span>
+          </button>
+        </SectionTitle>
         <input
           className="directory__filter"
           type="text"
@@ -57,26 +88,28 @@ export default function SectionDirectory() {
         />
       </div>
 
-      {visibleSections.map((section) => (
-        <SectionRow
-          key={section.name}
-          section={section}
-          isLast={section.name === lastSectionName}
-          isOpen={openSections.includes(section.name)}
-          onToggle={() => setOpenSections(toggleItem(openSections, section.name))}
-          openPages={openPages}
-          onTogglePage={(url) => setOpenPages(toggleItem(openPages, url))}
-        />
-      ))}
+      <div id="directory-list" hidden={!listOpen}>
+        {visibleSections.map((section) => (
+          <SectionRow
+            key={section.name}
+            section={section}
+            isLast={section.name === lastSectionName}
+            isOpen={openSections.includes(section.name)}
+            onToggle={() => setOpenSections(toggleItem(openSections, section.name))}
+            openPages={openPages}
+            onTogglePage={(url) => setOpenPages(toggleItem(openPages, url))}
+          />
+        ))}
 
-      {visibleSections.length === 0 && (
-        <p className="directory__empty">
-          {t(
-            'No page has that name. Try a shorter word, such as “bank” or “court”.',
-            'لا صفحة بهذا الاسم. جرّبوا كلمة أقصر، مثل «مصرف» أو «محكمة».',
-          )}
-        </p>
-      )}
+        {visibleSections.length === 0 && (
+          <p className="directory__empty">
+            {t(
+              'No page has that name. Try a shorter word, such as “bank” or “court”.',
+              'لا صفحة بهذا الاسم. جرّبوا كلمة أقصر، مثل «مصرف» أو «محكمة».',
+            )}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

@@ -7,8 +7,8 @@ import './Hero.css';
 /** Buttons under the banner that scroll down to a section (target = the section's id). */
 const JUMP_LINKS = [
   { label: t('Most Requested', 'الأكثر طلباً'), target: 'most-requested', icon: 'star' },
-  { label: t('Platforms', 'المنصّات'), target: 'platforms', icon: 'layers' },
   { label: t('Every Section', 'كل الأقسام'), target: 'sections', icon: 'grid' },
+  { label: t('Platforms', 'المنصّات'), target: 'platforms', icon: 'layers' },
 ];
 
 /** Banner: headline and search on one side, rotating pictures on the other. */

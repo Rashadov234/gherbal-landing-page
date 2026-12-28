@@ -11,6 +11,46 @@
   margin-bottom: 24px;
 }
 
+/* The title is a button: clicking it, or its arrow, folds the list open or closed */
+.directory__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.directory__toggle-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.directory__toggle:hover .directory__toggle-arrow,
+.directory__toggle--open .directory__toggle-arrow {
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+.directory__toggle--open .directory__toggle-arrow {
+  transform: rotate(180deg);
+}
+
 .directory__filter {
   box-sizing: border-box;
   flex: 0 1 340px;
