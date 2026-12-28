@@ -1,0 +1,156 @@
+/* Dimmed backdrop over the whole page */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: rgba(20, 36, 58, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.menu--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Panel that slides in from the right */
+.menu__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(420px, 88vw);
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -8px 0 40px rgba(20, 36, 58, 0.3);
+  transform: translateX(110%);
+  transition: transform 0.25s;
+}
+
+.menu--open .menu__panel {
+  transform: translateX(0);
+}
+
+.menu__head {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu__head b {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.menu__close {
+  width: 34px;
+  height: 34px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 9px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.menu__lang {
+  display: block;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--teal-dark);
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu__lang:hover {
+  background: var(--teal-soft);
+}
+
+/* Fold-out group: title button + list of page links */
+.menu__group-title {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 20px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-align: start;
+  cursor: pointer;
+}
+
+.menu__group-title > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu__group--open .menu__group-title {
+  color: var(--teal-dark);
+}
+
+.menu__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.menu__chevron {
+  flex: none;
+  transition: transform 0.2s;
+}
+
+.menu__group--open .menu__chevron {
+  transform: rotate(180deg);
+}
+
+.menu__group-body {
+  padding-bottom: 6px;
+}
+
+.menu__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-inline-start: 3px solid transparent;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+
+.menu__group-body .menu__link {
+  padding-block: 9px;
+  font-size: 13.8px;
+}
+
+.menu__link:hover {
+  border-inline-start-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.menu__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}

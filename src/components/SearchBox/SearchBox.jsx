@@ -75,6 +75,7 @@ export default function SearchBox() {
       <form className="search-form" ref={formRef} onSubmit={handleSubmit}>
         <div className="search-form__row">
           <input
+            id="site-search"
             className="search-form__input"
             type="text"
             autoComplete="off"

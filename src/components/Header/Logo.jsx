@@ -1,7 +1,7 @@
 /** The Gherbal logo on its white square. */
 export default function Logo() {
   return (
-    <svg className="logo" width="44" height="44" viewBox="151 -31 908 908" aria-hidden="true">
+    <svg className="logo" width="30" height="30" viewBox="151 -31 908 908" aria-hidden="true">
       <g fill="#474747">
         <path d="M316 477h64v210h22V155h64v537H316z" />
         <path d="M489 155h64v424h22V370h64v215H489z" />
