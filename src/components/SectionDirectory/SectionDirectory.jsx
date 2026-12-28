@@ -3,7 +3,7 @@ import { sections } from '../../data/sections/index.js';
 import { filterSections } from '../../utils/search.js';
 import Icon from '../shared/Icon.jsx';
 import SectionTitle from '../shared/SectionTitle.jsx';
-import SectionTile from './SectionTile.jsx';
+import SectionRow from './SectionRow.jsx';
 import { t } from '../../i18n.js';
 import './SectionDirectory.css';
 
@@ -23,6 +23,15 @@ export default function SectionDirectory() {
   const [openPages, setOpenPages] = useState([]); // URLs of the open pages
 
   const visibleSections = filterSections(sections, filterText);
+
+  // Two columns: the first half of the sections on one side, the second half on the other.
+  // Each section keeps its column while filtering, and opening one only pushes down its own column.
+  const half = Math.ceil(sections.length / 2);
+  const columnOf = (section) => (sections.findIndex((s) => s.name === section.name) < half ? 0 : 1);
+  const columns = [
+    visibleSections.filter((section) => columnOf(section) === 0),
+    visibleSections.filter((section) => columnOf(section) === 1),
+  ];
 
   // Arriving through a #sections link (such as "Every Section" under the banner) opens the list.
   useEffect(() => {
@@ -87,16 +96,20 @@ export default function SectionDirectory() {
       </div>
 
       <div id="directory-list" hidden={!listOpen}>
-        <div className="directory__grid">
-          {visibleSections.map((section) => (
-            <SectionTile
-              key={section.name}
-              section={section}
-              isOpen={openSections.includes(section.name)}
-              onToggle={() => setOpenSections((list) => toggleItem(list, section.name))}
-              openPages={openPages}
-              onTogglePage={(url) => setOpenPages((list) => toggleItem(list, url))}
-            />
+        <div className="directory__columns">
+          {columns.map((columnSections, index) => (
+            <div key={index} className="directory__column">
+              {columnSections.map((section) => (
+                <SectionRow
+                  key={section.name}
+                  section={section}
+                  isOpen={openSections.includes(section.name)}
+                  onToggle={() => setOpenSections((list) => toggleItem(list, section.name))}
+                  openPages={openPages}
+                  onTogglePage={(url) => setOpenPages((list) => toggleItem(list, url))}
+                />
+              ))}
+            </div>
           ))}
         </div>
 
