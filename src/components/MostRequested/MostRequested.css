@@ -1,0 +1,50 @@
+.most-requested {
+  padding-top: 44px;
+}
+
+.most-requested__intro {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.most-requested__intro b {
+  color: var(--text);
+}
+
+.most-requested__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Taller pictures than on the other cards */
+.most-requested__grid .picture-card__picture img {
+  aspect-ratio: 3 / 2;
+}
+
+/* Hotline: keep both phones in view */
+.most-requested__grid > :last-child .picture-card__picture img {
+  object-position: 0 50%;
+}
+
+@media (max-width: 1040px) {
+  .most-requested__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .most-requested__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* First card takes the full width, the other four sit two by two */
+  .most-requested__grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .most-requested__grid > :first-child .picture-card__picture img {
+    aspect-ratio: 2 / 1;
+  }
+}

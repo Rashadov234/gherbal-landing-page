@@ -1,0 +1,51 @@
+.collection-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* Coloured line that fades out along the top edge */
+.collection-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(to right, var(--card-color), transparent);
+}
+
+.collection-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.collection-card__title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.collection-card__description {
+  margin-top: 4px;
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.collection-card__link-text {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--teal-dark);
+  font-size: 14.5px;
+  font-weight: 700;
+}

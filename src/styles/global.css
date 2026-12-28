@@ -1,0 +1,75 @@
+/* Design tokens: change a colour here and it changes across the page. */
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --navy: #1e3a5f;
+  --teal: #0c9fc1;
+  --teal-light: #5bb2c6;
+  --teal-dark: #0a7f9c;
+  --teal-soft: #e8f4f8;
+
+  /* Card accents */
+  --green: #57b384;
+  --orange: #f59e0b;
+  --red: #df8080;
+  --purple: #9a89cf;
+
+  /* Text */
+  --text: var(--navy);
+  --text-body: #475569;
+  --text-muted: #64748b;
+
+  /* Lines and backgrounds */
+  --line: #eef2f6;
+  --line-strong: #e3ebf1;
+  --line-input: #cfdbe4;
+  --background-tint: #f8fbfc;
+
+  /* Effects */
+  --button-gradient: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  --card-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  --card-shadow-hover: 0 8px 22px rgba(16, 24, 40, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: Cairo, Tajawal, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Centres content and keeps the same side margins in every section. */
+.container {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

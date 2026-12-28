@@ -1,0 +1,16 @@
+.explore-data {
+  padding-block: 56px 8px;
+}
+
+.explore-data__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+@media (max-width: 1040px) {
+  .explore-data__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

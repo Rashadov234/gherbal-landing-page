@@ -1,0 +1,9 @@
+.footer {
+  background: var(--navy);
+  color: #fff;
+}
+
+.footer__content {
+  padding-block: 18px;
+  font-size: 14.5px;
+}

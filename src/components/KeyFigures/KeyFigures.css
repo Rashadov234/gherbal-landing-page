@@ -1,0 +1,44 @@
+.key-figures {
+  border-bottom: 1px solid var(--line);
+  background: var(--background-tint);
+}
+
+.key-figures__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  padding-block: 24px;
+}
+
+.key-figure {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+/* Coloured line that fades out along the top edge */
+.key-figure::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(to right, var(--card-color), transparent);
+}
+
+.key-figure__value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.key-figure__label {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
