@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ARABIC_SITE_URL, siteUrl } from '../../data/site.js';
 import { sections } from '../../data/sections/index.js';
@@ -14,11 +14,56 @@ function Chevron() {
 }
 
 /**
+ * One page in the menu. The name opens the page; when it has subpages,
+ * the arrow next to it folds them open underneath.
+ */
+function MenuPage({ page, isOpen, onToggle }) {
+  const listId = useId();
+  const hasSubpages = page.subpages.length > 0;
+
+  return (
+    <div className={`menu__page${isOpen ? ' menu__page--open' : ''}`}>
+      <div className="menu__page-row">
+        <a className="menu__link" href={page.url}>
+          <span className="menu__dot" />
+          {page.name}
+        </a>
+        {hasSubpages && (
+          <button
+            className="menu__page-toggle"
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={listId}
+            aria-label={`Subpages of ${page.name}`}
+            onClick={onToggle}
+          >
+            <Chevron />
+          </button>
+        )}
+      </div>
+
+      {hasSubpages && (
+        <ul id={listId} className="menu__subpages" hidden={!isOpen}>
+          {page.subpages.map((subpage) => (
+            <li key={subpage.url}>
+              <a className="menu__sublink" href={subpage.url}>
+                {subpage.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/**
  * Side panel opened by the "Sections" button: every section as a fold-out group of page links.
  * Closes on the × button, the Escape key, or a click on the dimmed backdrop.
  */
 export default function SectionsMenu({ open, onClose }) {
   const [openGroups, setOpenGroups] = useState({});
+  const [openPages, setOpenPages] = useState({});
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
@@ -36,6 +81,10 @@ export default function SectionsMenu({ open, onClose }) {
 
   function toggleGroup(name) {
     setOpenGroups((groups) => ({ ...groups, [name]: !groups[name] }));
+  }
+
+  function togglePage(url) {
+    setOpenPages((pages) => ({ ...pages, [url]: !pages[url] }));
   }
 
   // Rendered on <body>: the header's backdrop-filter would otherwise trap this
@@ -81,10 +130,12 @@ export default function SectionsMenu({ open, onClose }) {
               </button>
               <div id={listId} className="menu__group-body" hidden={!isOpen}>
                 {section.pages.map((page) => (
-                  <a key={page.url} className="menu__link" href={page.url}>
-                    <span className="menu__dot" />
-                    {page.name}
-                  </a>
+                  <MenuPage
+                    key={page.url}
+                    page={page}
+                    isOpen={Boolean(openPages[page.url])}
+                    onToggle={() => togglePage(page.url)}
+                  />
                 ))}
               </div>
             </div>
