@@ -1,4 +1,6 @@
 .hero {
+  /* Room for the floating navigation bar, which sits over the top of the banner */
+  padding-top: var(--nav-space);
   border-bottom: 1px solid var(--line);
   background: linear-gradient(135deg, #f2fafc 0%, #fff 55%);
 }

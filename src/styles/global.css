@@ -26,6 +26,9 @@
   --line-input: #cfdbe4;
   --background-tint: #f8fbfc;
 
+  /* Height kept free at the top of the page for the floating navigation bar */
+  --nav-space: 72px;
+
   /* Effects */
   --button-gradient: linear-gradient(135deg, var(--teal-dark), var(--teal));
   --card-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
@@ -35,7 +38,7 @@
 html {
   scroll-behavior: smooth;
   /* Keeps anchor targets clear of the sticky header */
-  scroll-padding-top: 72px;
+  scroll-padding-top: calc(var(--nav-space) + 16px);
 }
 
 body {

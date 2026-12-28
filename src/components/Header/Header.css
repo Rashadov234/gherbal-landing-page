@@ -1,31 +1,86 @@
-/* Sticky navy bar, matching the live site's header */
+/*
+ * Floating pill bar.
+ * The header is a transparent sticky strip; the pill inside it carries the colour.
+ * Its negative bottom margin lets the banner run up underneath it, and the banner adds
+ * the same space back as top padding (see --nav-space in global.css).
+ */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(30, 58, 95, 0.98);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  box-shadow: 0 2px 14px rgba(20, 36, 58, 0.14);
+  box-sizing: border-box;
+  height: var(--nav-space);
+  margin-bottom: calc(-1 * var(--nav-space));
+  padding: 12px 16px 0;
+  pointer-events: none; /* the empty strip around the pill must not block clicks */
 }
 
-.nav__content {
+.nav__pill {
+  pointer-events: auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-block: 10px;
+  gap: 8px;
+  max-width: 1208px;
+  height: 60px;
+  margin: 0 auto;
+  padding-inline: 10px;
+  border: 1px solid rgba(30, 58, 95, 0.1);
+  border-radius: 999px;
+  background: rgba(251, 253, 254, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 1px 2px rgba(20, 36, 58, 0.05),
+    0 6px 20px -8px rgba(20, 36, 58, 0.16);
+  transition:
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
 }
 
-/* Logo on a small white tile */
+/* Once the page moves: a little narrower and shorter, a little more solid */
+.nav--scrolled .nav__pill {
+  max-width: 1120px;
+  height: 52px;
+  background: rgba(251, 253, 254, 0.94);
+  box-shadow:
+    0 1px 2px rgba(20, 36, 58, 0.06),
+    0 12px 30px -10px rgba(20, 36, 58, 0.28);
+}
+
+/* ---------- Brand ---------- */
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: auto;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+[dir='rtl'] .nav__brand {
+  padding: 4px 4px 4px 12px;
+}
+
 .nav__logo {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: #fff;
-  box-shadow: 0 3px 12px rgba(12, 159, 193, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav--scrolled .nav__logo {
+  transform: scale(0.88);
 }
 
 .logo {
@@ -34,61 +89,181 @@
   height: 30px;
 }
 
-/* Language, search and dashboards: bare emoji buttons */
-.nav__icon {
+.nav__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.nav__wordmark b {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.nav__wordmark small {
+  color: var(--teal-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[dir='rtl'] .nav__wordmark small {
+  letter-spacing: 0;
+}
+
+/* ---------- Links ---------- */
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav__link {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+/* A short teal stroke grows under the hovered link */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav__link:hover {
+  color: var(--navy);
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Divider between the links and the tools */
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid rgba(30, 58, 95, 0.12);
+}
+
+/* ---------- Tools ---------- */
+
+.nav__tool {
   -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
   margin: 0;
-  padding: 4px 6px;
+  padding: 0 10px;
   border: 0;
+  border-radius: 999px;
   background: none;
-  color: #fff;
-  font-size: 19px;
-  line-height: 1;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  opacity: 0.92;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
-.nav__icon:hover {
-  opacity: 1;
-  transform: scale(1.08);
+.nav__tool:hover {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
 }
 
-.nav__icon:focus-visible,
-.nav__sections:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 3px;
-  border-radius: 8px;
+.nav__lang-label {
+  line-height: 1;
 }
 
-/* "Sections ☰" pill, pushed to the far end */
+/* "Sections": the one solid button in the bar */
 .nav__sections {
-  margin-inline-start: auto;
-  padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-inline-start: 4px;
+  padding: 0 18px 0 14px;
+  border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--navy);
   color: #fff;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir='rtl'] .nav__sections {
+  padding: 0 14px 0 18px;
 }
 
 .nav__sections:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--teal-dark);
 }
 
-@media (max-width: 700px) {
-  .nav__content {
-    gap: 8px;
+.nav__sections:active {
+  transform: scale(0.97);
+}
+
+.nav__brand:focus-visible,
+.nav__link:focus-visible,
+.nav__tool:focus-visible,
+.nav__sections:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Narrower screens ---------- */
+
+/* The four links move out of the bar; they stay reachable in the Sections menu */
+@media (max-width: 980px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__tools {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    padding-inline: 10px;
+  }
+
+  .nav__wordmark small,
+  .nav__lang-label {
+    display: none;
   }
 
   .nav__sections {
