@@ -1,5 +1,6 @@
 import SearchBox from '../SearchBox/SearchBox.jsx';
 import Icon from '../shared/Icon.jsx';
+import HeroSlideshow from './HeroSlideshow.jsx';
 import { t } from '../../i18n.js';
 import './Hero.css';
 
@@ -10,7 +11,7 @@ const JUMP_LINKS = [
   { label: t('Every Section', 'كل الأقسام'), target: 'sections', icon: 'grid' },
 ];
 
-/** Banner: headline and search on one side, collage picture on the other. */
+/** Banner: headline and search on one side, rotating pictures on the other. */
 export default function Hero() {
   return (
     <section className="hero">
@@ -32,15 +33,7 @@ export default function Hero() {
           <SearchBox />
         </div>
 
-        <div className="hero__picture">
-          <img
-            src="/images/admin.jpg"
-            alt={t(
-              'Collage of the government palace, envelopes and a hand writing an information request',
-              'صورة مركّبة للسراي الحكومي وأظرف ويد تكتب طلب معلومات',
-            )}
-          />
-        </div>
+        <HeroSlideshow />
       </div>
 
       <nav className="container hero__jumps" aria-label={t('Jump to a section', 'الانتقال إلى قسم')}>

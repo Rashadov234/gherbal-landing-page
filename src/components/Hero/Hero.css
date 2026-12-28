@@ -26,30 +26,6 @@
   font-size: 17px;
 }
 
-.hero__picture {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--teal-soft);
-  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.12);
-}
-
-/* Teal line along the top edge */
-.hero__picture::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: var(--teal);
-}
-
-.hero__picture img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
 /* Row of click-to-scroll links under the banner */
 .hero__jumps {
   display: flex;
