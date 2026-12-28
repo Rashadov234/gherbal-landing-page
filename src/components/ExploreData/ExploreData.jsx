@@ -6,7 +6,7 @@ import './ExploreData.css';
 /** "Explore the data": six large picture cards. */
 export default function ExploreData() {
   return (
-    <section className="container explore-data">
+    <section id="explore" className="container explore-data">
       <SectionTitle>Explore the data</SectionTitle>
       <div className="explore-data__grid">
         {explorePages.map((page) => (

@@ -7,7 +7,7 @@ import './Platforms.css';
 /** "Gherbal platforms": a row of picture cards, then a row of text cards. */
 export default function Platforms() {
   return (
-    <section className="platforms">
+    <section id="platforms" className="platforms">
       <div className="container platforms__content">
         <SectionTitle>Gherbal platforms</SectionTitle>
         <div className="platforms__grid">
