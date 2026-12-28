@@ -7,9 +7,10 @@
 
 .hero__content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  /* The rotating pictures take the larger share of the width */
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
   align-items: center;
-  gap: 40px 56px;
+  gap: 40px 44px;
   padding-block: 48px 40px;
 }
 
