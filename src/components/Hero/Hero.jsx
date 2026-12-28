@@ -1,15 +1,7 @@
 import SearchBox from '../SearchBox/SearchBox.jsx';
-import Icon from '../shared/Icon.jsx';
 import HeroSlideshow from './HeroSlideshow.jsx';
 import { t } from '../../i18n.js';
 import './Hero.css';
-
-/** Buttons under the banner that scroll down to a section (target = the section's id). */
-const JUMP_LINKS = [
-  { label: t('Most Requested', 'الأكثر طلباً'), target: 'most-requested', icon: 'star' },
-  { label: t('Every Section', 'كل الأقسام'), target: 'sections', icon: 'grid' },
-  { label: t('Platforms', 'المنصّات'), target: 'platforms', icon: 'layers' },
-];
 
 /** Banner: headline and search on one side, rotating pictures on the other. */
 export default function Hero() {
@@ -35,17 +27,6 @@ export default function Hero() {
 
         <HeroSlideshow />
       </div>
-
-      <nav className="container hero__jumps" aria-label={t('Jump to a section', 'الانتقال إلى قسم')}>
-        {JUMP_LINKS.map((link) => (
-          <a key={link.target} className="hero__jump" href={`#${link.target}`}>
-            <span className="hero__jump-title">{link.label}</span>
-            <span className="hero__jump-circle">
-              <Icon name={link.icon} size={22} />
-            </span>
-          </a>
-        ))}
-      </nav>
     </section>
   );
 }
