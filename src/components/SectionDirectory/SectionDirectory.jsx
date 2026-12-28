@@ -3,11 +3,9 @@ import { sections } from '../../data/sections/index.js';
 import { filterSections } from '../../utils/search.js';
 import Icon from '../shared/Icon.jsx';
 import SectionTitle from '../shared/SectionTitle.jsx';
-import SectionRow from './SectionRow.jsx';
+import SectionTile from './SectionTile.jsx';
 import { t } from '../../i18n.js';
 import './SectionDirectory.css';
-
-const lastSectionName = sections.at(-1).name;
 
 /** Returns a copy of the list with the item added, or removed if it was already there. */
 function toggleItem(list, item) {
@@ -89,17 +87,18 @@ export default function SectionDirectory() {
       </div>
 
       <div id="directory-list" hidden={!listOpen}>
-        {visibleSections.map((section) => (
-          <SectionRow
-            key={section.name}
-            section={section}
-            isLast={section.name === lastSectionName}
-            isOpen={openSections.includes(section.name)}
-            onToggle={() => setOpenSections(toggleItem(openSections, section.name))}
-            openPages={openPages}
-            onTogglePage={(url) => setOpenPages(toggleItem(openPages, url))}
-          />
-        ))}
+        <div className="directory__grid">
+          {visibleSections.map((section) => (
+            <SectionTile
+              key={section.name}
+              section={section}
+              isOpen={openSections.includes(section.name)}
+              onToggle={() => setOpenSections((list) => toggleItem(list, section.name))}
+              openPages={openPages}
+              onTogglePage={(url) => setOpenPages((list) => toggleItem(list, url))}
+            />
+          ))}
+        </div>
 
         {visibleSections.length === 0 && (
           <p className="directory__empty">
