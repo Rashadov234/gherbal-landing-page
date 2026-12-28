@@ -1,27 +1,28 @@
+import { t } from '../../i18n.js';
 import { siteUrl } from '../site.js';
 
 export const guides = {
-  name: 'Guides',
+  name: t('Guides', 'الأدلة'),
   icon: 'book',
   pages: [
     {
-      name: 'Guide to the Judiciary',
+      name: t('Guide to the Judiciary', 'دليل النظام القضائي'),
       url: siteUrl('judiciary'),
       subpages: [
-        { name: 'Civil Justice', url: siteUrl('civil-justice') },
-        { name: 'Criminal Judiciary', url: siteUrl('criminal-judiciary') },
-        { name: 'Special Courts', url: siteUrl('special-courts') },
-        { name: 'Administrative Judiciary', url: siteUrl('administrative-judiciary') },
+        { name: t('Civil Justice', 'القضاء المدني'), url: siteUrl('civil-justice') },
+        { name: t('Criminal Judiciary', 'القضاء الجزائي'), url: siteUrl('criminal-judiciary') },
+        { name: t('Special Courts', 'المحاكم الخاصة'), url: siteUrl('special-courts') },
+        { name: t('Administrative Judiciary', 'القضاء الإداري'), url: siteUrl('administrative-judiciary') },
       ],
     },
     {
-      name: 'Oversight Bodies Guides',
+      name: t('Oversight Bodies Guides', 'أدلة الأجهزة الرقابية'),
       url: siteUrl('oversight-bodies'),
       subpages: [
-        { name: 'Central Inspection', url: siteUrl('central-inspection') },
-        { name: 'Civil Service Board', url: siteUrl('civil-service-board') },
-        { name: 'Higher Disciplinary Council', url: siteUrl('higher-disciplinary-council') },
-        { name: 'Court of Audit', url: siteUrl('court-of-audit-guide') },
+        { name: t('Central Inspection', 'التفتيش المركزي'), url: siteUrl('central-inspection') },
+        { name: t('Civil Service Board', 'مجلس الخدمة المدنية'), url: siteUrl('civil-service-board') },
+        { name: t('Higher Disciplinary Council', 'الهيئة العليا للتأديب'), url: siteUrl('higher-disciplinary-council') },
+        { name: t('Court of Audit', 'ديوان المحاسبة'), url: siteUrl('court-of-audit-guide') },
       ],
     },
   ],

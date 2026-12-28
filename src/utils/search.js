@@ -2,9 +2,22 @@ import { sections } from '../data/sections/index.js';
 
 const MAX_SUGGESTIONS = 6;
 
-/** True when `text` contains `query`, ignoring capitals and spaces around the query. */
+/**
+ * Lowercases, and evens out Arabic spelling so "اداره" finds "إدارة":
+ * drops short vowels and tatweel, and treats أ إ آ as ا, ة as ه, ى as ي.
+ */
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي');
+}
+
+/** True when `text` contains `query`, ignoring capitals, Arabic spelling variants and spaces around the query. */
 function includesText(text, query) {
-  return text.toLowerCase().includes(query.trim().toLowerCase());
+  return normalize(text).includes(normalize(query.trim()));
 }
 
 /** All pages, followed by all subpages, each with the name of what it belongs to. */

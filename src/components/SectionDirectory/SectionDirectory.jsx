@@ -3,6 +3,7 @@ import { sections } from '../../data/sections/index.js';
 import { filterSections } from '../../utils/search.js';
 import SectionTitle from '../shared/SectionTitle.jsx';
 import SectionRow from './SectionRow.jsx';
+import { t } from '../../i18n.js';
 import './SectionDirectory.css';
 
 const lastSectionName = sections.at(-1).name;
@@ -44,13 +45,13 @@ export default function SectionDirectory() {
   return (
     <section id="sections" className="container directory">
       <div className="directory__header">
-        <SectionTitle>Every section</SectionTitle>
+        <SectionTitle>{t('Every section', 'كل الأقسام')}</SectionTitle>
         <input
           className="directory__filter"
           type="text"
           autoComplete="off"
-          placeholder="Filter pages and subpages"
-          aria-label="Filter pages and subpages"
+          placeholder={t('Filter pages and subpages', 'صفّوا الصفحات والصفحات الفرعية')}
+          aria-label={t('Filter pages and subpages', 'صفّوا الصفحات والصفحات الفرعية')}
           value={filterText}
           onChange={handleFilterChange}
         />
@@ -70,7 +71,10 @@ export default function SectionDirectory() {
 
       {visibleSections.length === 0 && (
         <p className="directory__empty">
-          No page has that name. Try a shorter word, such as “bank” or “court”.
+          {t(
+            'No page has that name. Try a shorter word, such as “bank” or “court”.',
+            'لا صفحة بهذا الاسم. جرّبوا كلمة أقصر، مثل «مصرف» أو «محكمة».',
+          )}
         </p>
       )}
     </section>

@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { findSuggestions } from '../../utils/search.js';
+import { t } from '../../i18n.js';
 import './SearchBox.css';
 
 /** The two modes of the box, and the wording each one shows. */
 const MODES = {
   search: {
-    tab: 'Search the records',
-    placeholder: 'Administration, contract, MP, village, company…',
-    button: 'Search',
-    hint: 'Covers pages, administrations and articles across the whole site.',
+    tab: t('Search the records', 'ابحثوا في السجلات'),
+    placeholder: t('Administration, contract, MP, village, company…', 'إدارة، عقد، نائب، بلدة، شركة…'),
+    button: t('Search', 'بحث'),
+    hint: t(
+      'Covers pages, administrations and articles across the whole site.',
+      'يشمل الصفحات والإدارات والمقالات في الموقع كله.',
+    ),
   },
   ask: {
-    tab: 'Grain or Hay?',
-    placeholder: 'Ask about any figure, contract, administration…',
-    button: 'Ask',
-    hint: 'Put a claim or a question to the archive. Answers come only from Gherbal data.',
+    tab: t('Grain or Hay?', 'قمح أم شعير؟'),
+    placeholder: t('Ask about any figure, contract, administration…', 'اسألوا عن أي رقم أو عقد أو إدارة…'),
+    button: t('Ask', 'اسألوا'),
+    hint: t(
+      'Put a claim or a question to the archive. Answers come only from Gherbal data.',
+      'اعرضوا ادعاءً أو سؤالاً على الأرشيف. الأجوبة مصدرها بيانات غربال وحدها.',
+    ),
   },
 };
 
@@ -58,7 +65,7 @@ export default function SearchBox() {
 
   return (
     <>
-      <div className="search-modes" role="group" aria-label="Search or ask">
+      <div className="search-modes" role="group" aria-label={t('Search or ask', 'ابحثوا أو اسألوا')}>
         {Object.entries(MODES).map(([modeName, { tab }]) => (
           <button
             key={modeName}

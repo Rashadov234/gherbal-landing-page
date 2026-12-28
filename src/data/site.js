@@ -1,6 +1,11 @@
-/** Address of the live site. Every page link on the landing page starts with it. */
-export const SITE_URL = 'https://elgherbal.org/en';
-export const ARABIC_SITE_URL = 'https://elgherbal.org/ar';
+import { LANG } from '../i18n.js';
+
+/**
+ * Address of the live site, in the page's language:
+ * https://elgherbal.org/en on /en/, https://elgherbal.org/ar on /ar/.
+ * Every page link on the landing page starts with it.
+ */
+export const SITE_URL = `https://elgherbal.org/${LANG}`;
 
 /**
  * Builds a link to a page of the live site.

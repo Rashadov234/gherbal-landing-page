@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
-import { ARABIC_SITE_URL, siteUrl } from '../../data/site.js';
+import { siteUrl } from '../../data/site.js';
+import { IS_ARABIC, OTHER_LANG, otherLanguageUrl, t } from '../../i18n.js';
 import Logo from './Logo.jsx';
 import SectionsMenu from './SectionsMenu.jsx';
 import './Header.css';
@@ -28,17 +29,23 @@ export default function Header() {
   return (
     <header className="nav">
       <div className="container nav__content">
-        <a className="nav__logo" href={siteUrl()} aria-label="Gherbal Initiative, home">
+        <a className="nav__logo" href={siteUrl()} aria-label={t('Gherbal Initiative, home', 'مبادرة غربال، الصفحة الرئيسية')}>
           <Logo />
         </a>
 
-        <a className="nav__icon" href={ARABIC_SITE_URL} lang="ar" title="عربي" aria-label="التبديل إلى العربية">
+        <a
+          className="nav__icon"
+          href={otherLanguageUrl()}
+          hrefLang={OTHER_LANG}
+          title={IS_ARABIC ? 'English' : 'عربي'}
+          aria-label={IS_ARABIC ? 'Switch to English' : 'التبديل إلى العربية'}
+        >
           🌐
         </a>
-        <button className="nav__icon" type="button" title="Search" aria-label="Search" onClick={focusSearch}>
+        <button className="nav__icon" type="button" title={t('Search', 'بحث')} aria-label={t('Search', 'بحث')} onClick={focusSearch}>
           🔍
         </button>
-        <a className="nav__icon" href={siteUrl('dashboards')} title="Dashboards" aria-label="Dashboards">
+        <a className="nav__icon" href={siteUrl('dashboards')} title={t('Dashboards', 'لوحات البيانات')} aria-label={t('Dashboards', 'لوحات البيانات')}>
           📊
         </a>
 
@@ -50,7 +57,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
         >
-          <span className="nav__sections-label">Sections</span> ☰
+          <span className="nav__sections-label">{t('Sections', 'الأقسام')}</span> ☰
         </button>
       </div>
 

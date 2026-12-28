@@ -18,7 +18,8 @@
 /* Panel that slides in from the right */
 .menu__panel {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset-block: 0;
+  inset-inline-end: 0;
   width: min(420px, 88vw);
   overflow-y: auto;
   background: #fff;
@@ -27,7 +28,14 @@
   transition: transform 0.25s;
 }
 
-.menu--open .menu__panel {
+/* In Arabic the panel sits on the left, so it slides in from the left */
+[dir='rtl'] .menu__panel {
+  box-shadow: 8px 0 40px rgba(20, 36, 58, 0.3);
+  transform: translateX(-110%);
+}
+
+.menu--open .menu__panel,
+[dir='rtl'] .menu--open .menu__panel {
   transform: translateX(0);
 }
 
@@ -117,7 +125,8 @@
   transition: transform 0.2s;
 }
 
-.menu__group--open .menu__chevron {
+/* Only the group's own arrow: the page arrows inside it flip on their own */
+.menu__group--open > .menu__group-title .menu__chevron {
   transform: rotate(180deg);
 }
 
@@ -185,9 +194,11 @@
 
 /* Third level: subpages, indented under their page */
 .menu__subpages {
-  margin: 0 20px 6px 38px;
-  padding: 0 0 0 12px;
-  border-left: 2px solid var(--teal-soft);
+  margin-block: 0 6px;
+  margin-inline: 38px 20px;
+  padding: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--teal-soft);
   list-style: none;
 }
 

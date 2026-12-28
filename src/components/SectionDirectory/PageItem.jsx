@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import Icon from '../shared/Icon.jsx';
+import { t } from '../../i18n.js';
 import './PageItem.css';
 
 /** Lists longer than this are shown in two columns on wide screens. */
@@ -33,7 +34,7 @@ export default function PageItem({ page, isOpen, onToggle }) {
             className="page-item__toggle"
             aria-expanded={isOpen}
             aria-controls={listId}
-            aria-label={`Subpages of ${name}`}
+            aria-label={t(`Subpages of ${name}`, `الصفحات الفرعية لـ${name}`)}
             onClick={onToggle}
           >
             {totalSubpages}

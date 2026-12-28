@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ARABIC_SITE_URL, siteUrl } from '../../data/site.js';
+import { siteUrl } from '../../data/site.js';
+import { IS_ARABIC, OTHER_LANG, otherLanguageUrl, t } from '../../i18n.js';
 import { sections } from '../../data/sections/index.js';
 import './SectionsMenu.css';
 
@@ -34,7 +35,7 @@ function MenuPage({ page, isOpen, onToggle }) {
             type="button"
             aria-expanded={isOpen}
             aria-controls={listId}
-            aria-label={`Subpages of ${page.name}`}
+            aria-label={t(`Subpages of ${page.name}`, `الصفحات الفرعية لـ${page.name}`)}
             onClick={onToggle}
           >
             <Chevron />
@@ -96,20 +97,20 @@ export default function SectionsMenu({ open, onClose }) {
       onClick={(event) => event.target === event.currentTarget && onClose()}
       inert={!open}
     >
-      <div className="menu__panel" role="dialog" aria-modal="true" aria-label="Data sections">
+      <div className="menu__panel" role="dialog" aria-modal="true" aria-label={t('Data sections', 'أقسام البيانات')}>
         <div className="menu__head">
-          <b>Data sections</b>
-          <button ref={closeButtonRef} className="menu__close" type="button" aria-label="Close" onClick={onClose}>
+          <b>{t('Data sections', 'أقسام البيانات')}</b>
+          <button ref={closeButtonRef} className="menu__close" type="button" aria-label={t('Close', 'إغلاق')} onClick={onClose}>
             ×
           </button>
         </div>
 
-        <a className="menu__lang" href={ARABIC_SITE_URL} lang="ar">
-          عربي
+        <a className="menu__lang" href={otherLanguageUrl()} hrefLang={OTHER_LANG} lang={OTHER_LANG}>
+          {IS_ARABIC ? 'English' : 'عربي'}
         </a>
         <a className="menu__link" href={siteUrl()}>
           <span className="menu__dot" />
-          Home
+          {t('Home', 'الرئيسية')}
         </a>
 
         {sections.map((section) => {
