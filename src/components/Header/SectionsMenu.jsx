@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ARABIC_SITE_URL, siteUrl } from '../../data/site.js';
 import { sections } from '../../data/sections/index.js';
 import './SectionsMenu.css';
@@ -25,14 +26,21 @@ export default function SectionsMenu({ open, onClose }) {
     closeButtonRef.current?.focus();
     const onKeyDown = (event) => event.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    // Stop the page behind the menu from scrolling
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
   }, [open, onClose]);
 
   function toggleGroup(name) {
     setOpenGroups((groups) => ({ ...groups, [name]: !groups[name] }));
   }
 
-  return (
+  // Rendered on <body>: the header's backdrop-filter would otherwise trap this
+  // fixed overlay inside the header's own box.
+  return createPortal(
     <div
       className={`menu${open ? ' menu--open' : ''}`}
       role="presentation"
@@ -83,6 +91,7 @@ export default function SectionsMenu({ open, onClose }) {
           );
         })}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
