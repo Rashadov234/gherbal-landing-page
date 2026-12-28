@@ -19,7 +19,7 @@ function toggleItem(list, item) {
  * A section opens to show its pages, and a page opens to show its subpages.
  */
 export default function SectionDirectory() {
-  const [listOpen, setListOpen] = useState(false); // the arrow beside the title
+  const [listOpen, setListOpen] = useState(true); // open on load; the arrow beside the title folds it
   const [filterText, setFilterText] = useState('');
   const [openSections, setOpenSections] = useState([]); // names of the open sections
   const [openPages, setOpenPages] = useState([]); // URLs of the open pages
